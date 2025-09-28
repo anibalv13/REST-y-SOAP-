@@ -1,0 +1,132 @@
+{
+  "info": {
+    "_postman_id": "9f3e1f26-5d1c-4e0e-9c8c-000000000001",
+    "name": "Unidad 3 - REST & SOAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar los endpoints REST y el servicio SOAP del proyecto Unidad 3."
+  },
+  "item": [
+    {
+      "name": "REST - Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "REST - List Clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/clientes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "clientes"]
+        }
+      }
+    },
+    {
+      "name": "REST - Create Cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cliente Postman\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/clientes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "clientes"]
+        }
+      }
+    },
+    {
+      "name": "REST - List Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "REST - Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"last_name\": \"García\",\n  \"date_birth\": \"2000-01-01\",\n  \"status\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "SOAP - ListClientes()",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:urn=\"urn:clientes\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <urn:ListClientes/>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": {
+          "raw": "http://localhost:5000/soap",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["soap"]
+        }
+      }
+    },
+    {
+      "name": "SOAP - GetCliente(cliente_id)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:urn=\"urn:clientes\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <urn:GetCliente>\n      <urn:cliente_id>1</urn:cliente_id>\n    </urn:GetCliente>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": {
+          "raw": "http://localhost:5000/soap",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["soap"]
+        }
+      }
+    }
+  ]
+}
